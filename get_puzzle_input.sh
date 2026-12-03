@@ -1,5 +1,6 @@
 #!/bin/bash
 
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 YEAR="2026"
 DAY="${1:-1}"
 DIR="day${DAY}"
@@ -9,6 +10,8 @@ if [[ -f "$OUT" ]]; then
     echo "Using cached $OUT"
     exit 0
 fi
+
+mkdir -p "$DIR"
 
 curl -fsSL \
     -H "Cookie: session=${AOC_SESSION_COOKIE}" \
